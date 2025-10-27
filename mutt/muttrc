@@ -1,0 +1,4 @@
+set sort = 'reverse-date'
+set editor = vim
+set copy = no
+source "gpg2 -dq ~/.config/mutt/gwork.gpg |"

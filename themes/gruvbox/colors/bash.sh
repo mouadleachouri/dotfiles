@@ -1,0 +1,26 @@
+# No Color
+NC='\[\033[0m\]'
+
+# Primary colors
+COLOR_BACKGROUND='\[\033[48;2;40;40;40m\]'   # background = #282828
+COLOR_FOREGROUND='\[\033[38;2;212;190;152m\]' # foreground = #d4be98
+
+# Normal colors
+COLOR_BLACK='\[\033[38;2;60;56;54m\]'    # #3c3836
+COLOR_RED='\[\033[38;2;234;105;98m\]'    # #ea6962
+COLOR_GREEN='\[\033[38;2;169;182;101m\]' # #a9b665
+COLOR_YELLOW='\[\033[38;2;216;166;87m\]' # #d8a657
+COLOR_BLUE='\[\033[38;2;125;174;163m\]'  # #7daea3
+COLOR_MAGENTA='\[\033[38;2;211;134;155m\]' # #d3869b
+COLOR_CYAN='\[\033[38;2;137;180;130m\]'  # #89b482
+COLOR_WHITE='\[\033[38;2;212;190;152m\]' # #d4be98
+
+# Bright colors
+BRIGHT_BLACK='\[\033[38;2;60;56;54m\]'    # #3c3836
+BRIGHT_RED='\[\033[38;2;234;105;98m\]'    # #ea6962
+BRIGHT_GREEN='\[\033[38;2;169;182;101m\]' # #a9b665
+BRIGHT_YELLOW='\[\033[38;2;216;166;87m\]' # #d8a657
+BRIGHT_BLUE='\[\033[38;2;125;174;163m\]'  # #7daea3
+BRIGHT_MAGENTA='\[\033[38;2;211;134;155m\]' # #d3869b
+BRIGHT_CYAN='\[\033[38;2;137;180;130m\]'  # #89b482
+BRIGHT_WHITE='\[\033[38;2;212;190;152m\]' # #d4be98

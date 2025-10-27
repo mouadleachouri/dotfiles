@@ -1,0 +1,156 @@
+#############################
+#       i3: Appearance      #
+#############################
+
+# Font
+font pango: DejaVu Sans 12
+# Window title alignment
+title_align center
+# Toggle title bars
+default_border pixel
+default_floating_border normal
+
+
+
+################################
+#       i3: Keybindings        #
+################################
+
+# Set Mod 
+set $mod Mod4
+# Reload
+bindsym $mod+Shift+c reload
+# Restart
+bindsym $mod+Shift+r restart
+# Exit
+bindsym $mod+Shift+e exec "i3-nagbar -t warning -m 'Do you really want to exit i3?' -B 'Yes' 'i3-msg exit'"
+# Drag window
+tiling_drag modifier titlebar
+floating_modifier $mod
+# Kill window
+bindsym $mod+Shift+q kill
+# Change focus
+bindsym $mod+h focus left
+bindsym $mod+j focus down
+bindsym $mod+k focus up
+bindsym $mod+l focus right
+bindsym $mod+Left focus left
+bindsym $mod+Down focus down
+bindsym $mod+Up focus up
+bindsym $mod+Right focus right
+# Move focused window
+bindsym $mod+Shift+h move left
+bindsym $mod+Shift+j move down
+bindsym $mod+Shift+k move up
+bindsym $mod+Shift+l move right
+bindsym $mod+Shift+Left move left
+bindsym $mod+Shift+Down move down
+bindsym $mod+Shift+Up move up
+bindsym $mod+Shift+Right move right
+# Split
+bindsym $mod+o split h
+bindsym $mod+v split v
+# Fullscreen
+bindsym $mod+f fullscreen toggle
+# Tiling/floating
+bindsym $mod+Shift+space floating toggle
+# Change focus between tiling/floating windows
+bindsym $mod+space focus mode_toggle
+# Focus parent
+bindsym $mod+a focus parent
+# Focus child
+#bindsym $mod+d focus child
+# Workspaces
+set $ws1 "Home"
+set $ws2 "Browser"
+set $ws3 "Chat"
+set $ws4 "Music"
+set $ws5 "5"
+set $ws6 "6"
+set $ws7 "7"
+set $ws8 "8"
+set $ws9 "9"
+set $ws10 "Background"
+bindsym $mod+1 workspace $ws1
+bindsym $mod+2 workspace $ws2
+bindsym $mod+3 workspace $ws3
+bindsym $mod+4 workspace $ws4
+bindsym $mod+5 workspace number $ws5
+bindsym $mod+6 workspace number $ws6
+bindsym $mod+7 workspace number $ws7
+bindsym $mod+8 workspace number $ws8
+bindsym $mod+9 workspace number $ws9
+bindsym $mod+0 workspace $ws10
+bindsym $mod+Shift+1 move container to workspace $ws1
+bindsym $mod+Shift+2 move container to workspace $ws2
+bindsym $mod+Shift+3 move container to workspace $ws3
+bindsym $mod+Shift+4 move container to workspace $ws4
+bindsym $mod+Shift+5 move container to workspace number $ws5
+bindsym $mod+Shift+6 move container to workspace number $ws6
+bindsym $mod+Shift+7 move container to workspace number $ws7
+bindsym $mod+Shift+8 move container to workspace number $ws8
+bindsym $mod+Shift+9 move container to workspace number $ws9
+bindsym $mod+Shift+0 move container to workspace $ws10
+# Resize
+bindsym $mod+r mode "resize"
+mode "resize" {
+        bindsym h resize shrink width 1 px or 1 ppt
+        bindsym j resize grow height 1 px or 1 ppt
+        bindsym k resize shrink height 1 px or 1 ppt
+        bindsym l resize grow width 1 px or 1 ppt
+        bindsym Left resize shrink width 1 px or 1 ppt
+        bindsym Down resize grow height 1 px or 1 ppt
+        bindsym Up resize shrink height 1 px or 1 ppt
+        bindsym Right resize grow width 1 px or 1 ppt
+        # Back to normal mode
+        bindsym Return mode "default"
+        bindsym Escape mode "default"
+        bindsym $mod+r mode "default"
+}
+
+
+
+#############################
+#       Startup Apps        #
+#############################
+
+    exec --no-startup-id feh --no-fehb --bg-fill ~/pictures/wallpapers/forest.jpg
+    exec picom --config ~/.config/picom/picom.config -b
+    exec --no-startup-id source ~/.config/polybar/launch.sh
+    exec --no-startup-id /usr/bin/wired
+
+
+
+##############################
+#       App Shortcuts        #
+##############################
+
+    bindsym $mod+Return exec i3-sensible-terminal
+    bindsym $mod+d exec "rofi -show combi -modes combi -combi-modes 'window,drun,run'"
+    bindsym $mod+c exec "connect"
+    bindsym $mod+p exec "copypassdmenu"
+    bindsym --release $mod+b exec "qutebrowser"
+    bindsym --release $mod+g exec "godot --single-window"
+    bindsym --release $mod+s exec "strawberry"
+    bindsym --release $mod+m exec "minecraft"
+    
+
+
+#######################
+#       Tweaks        #
+#######################
+
+    # Godot floating
+    for_window [instance="Godot_Engine"] floating enable
+    # No mouse follow
+    focus_follows_mouse no
+    # Audio keybinding
+    set $refresh_i3status killall -SIGUSR1 i3status
+    bindsym XF86AudioRaiseVolume exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ +5%
+    bindsym XF86AudioLowerVolume exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ -5%
+    bindsym XF86AudioMute exec --no-startup-id pactl set-sink-mute @DEFAULT_SINK@ toggle
+    bindsym XF86AudioMicMute exec --no-startup-id pactl set-source-mute @DEFAULT_SOURCE@ toggle
+    # Inverse touchpad scroll direction
+    exec_always --no-startup-id xinput set-prop "ELAN0307:00 04F3:3282 Touchpad" "libinput Tapping Enabled" 1
+    exec_always --no-startup-id xinput set-prop "ELAN0307:00 04F3:3282 Touchpad" "libinput Natural Scrolling Enabled" 1
+    

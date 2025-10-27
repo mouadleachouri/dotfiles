@@ -1,0 +1,66 @@
+"        "
+" Global "
+"        "
+    set autoindent
+    set expandtab
+    set filetype=unix
+    set hlsearch
+    set incsearch
+    set number relativenumber
+    set shiftwidth=4
+    set softtabstop=4
+    set tabstop=4
+    set backupext=.backup
+
+
+"              "
+" Cursor shape "
+"              "
+    let &t_SI = "\e[6 q"
+    let &t_EI = "\e[2 q"
+    let &t_SR = "\e[3 q"
+
+
+"        "
+" Remaps "
+"        "
+    nnoremap S     :%s///g<Left><Left><Left>
+    nnoremap cs    :let @/ = ""<CR>
+    nnoremap <C-f> :ALEFix<CR>
+    nnoremap dal   :ALEDisable<CR>
+    nnoremap <C-n> :NERDTreeToggle<CR>
+    nnoremap cC    :!{ path="%";pdflatex -interaction=nonstopmode "$path"; } >/dev/null 1>&2<CR>
+    nnoremap cS    :!{ path="%";zathura ${path\%.*}.pdf; } >/dev/null 1>&2<CR>
+    nnoremap <C-p> :set patchmode=.orig<CR>
+    vnoremap <C-c> "*y :let @+=@*<CR>
+
+
+"         "
+" Plugins "
+"         "
+    let g:ale_fixers = {'*': ['prettier'], 'python': ['ruff_format']}
+    let g:ale_linters = {'python': ['ruff', 'mypy']}
+    let g:python_highlight_all = 1
+    autocmd BufEnter * if tabpagenr('$') == 1 && winnr('$') == 1 && exists('b:NERDTree') && b:NERDTree.isTabTree() | call feedkeys(":quit\<CR>:\<BS>") | endif
+    call plug#begin()
+        Plug 'dense-analysis/ale'
+        Plug 'preservim/nerdtree'
+        Plug 'sheerun/vim-polyglot'
+        Plug 'tpope/vim-commentary'
+        Plug 'tpope/vim-fugitive'
+        Plug 'vim-python/python-syntax'
+    call plug#end()
+
+
+"            "
+" Highlights "
+"            "
+    hi IncSearch  cterm=bold cterm=bold ctermbg=white ctermfg=black
+    hi Search     cterm=bold cterm=bold ctermbg=white ctermfg=black 
+    hi ALEError   ctermbg=red
+    hi ALEError   ctermfg=white
+    hi ALEInfo    ctermbg=cyan
+    hi ALEInfo    ctermfg=black
+    hi ALEWarning ctermbg=yellow
+    hi ALEWarning ctermfg=black
+

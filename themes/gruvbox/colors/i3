@@ -1,0 +1,25 @@
+# Gruvbox Material Medium Dark
+
+# Primary colors
+set $background '#282828'
+set $foreground '#d4be98'
+
+# Normal colors
+set $black      '#3c3836'
+set $red        '#ea6962'
+set $green      '#a9b665'
+set $yellow     '#d8a657'
+set $blue       '#7daea3'
+set $magenta    '#d3869b'
+set $cyan       '#89b482'
+set $white      '#d4be98'
+
+# Bright colors (same as normal)
+set $bright_black   '#3c3836'
+set $bright_red     '#ea6962'
+set $bright_green   '#a9b665'
+set $bright_yellow  '#d8a657'
+set $bright_blue    '#7daea3'
+set $bright_magenta '#d3869b'
+set $bright_cyan    '#89b482'
+set $bright_white   '#d4be98'
